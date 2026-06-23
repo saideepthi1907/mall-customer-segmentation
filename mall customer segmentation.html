@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Segmentation</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body{
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#667eea,#764ba2);
+    }
+
+    .container{
+        background:white;
+        padding:30px;
+        width:400px;
+        border-radius:15px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1{
+        text-align:center;
+        color:#333;
+        margin-bottom:20px;
+    }
+
+    .input-group{
+        margin-bottom:15px;
+    }
+
+    label{
+        display:block;
+        margin-bottom:5px;
+        font-weight:bold;
+        color:#444;
+    }
+
+    input, select{
+        width:100%;
+        padding:10px;
+        border:1px solid #ccc;
+        border-radius:8px;
+    }
+
+    button{
+        width:100%;
+        padding:12px;
+        background:#667eea;
+        color:white;
+        border:none;
+        border-radius:8px;
+        font-size:16px;
+        cursor:pointer;
+        margin-top:10px;
+    }
+
+    button:hover{
+        background:#5563d6;
+    }
+
+    #result{
+        margin-top:20px;
+        text-align:center;
+        font-size:18px;
+        font-weight:bold;
+        color:green;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Customer Segmentation</h1>
+
+    <div class="input-group">
+        <label>Customer Name</label>
+        <input type="text" id="name" placeholder="Enter customer name">
+    </div>
+
+    <div class="input-group">
+        <label>Age</label>
+        <input type="number" id="age" placeholder="Enter age">
+    </div>
+
+    <div class="input-group">
+        <label>Annual Income (₹)</label>
+        <input type="number" id="income" placeholder="Enter annual income">
+    </div>
+
+    <div class="input-group">
+        <label>Spending Score (1-100)</label>
+        <input type="number" id="score" placeholder="Enter spending score">
+    </div>
+
+    <button onclick="segmentCustomer()">
+        Find Customer Segment
+    </button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function segmentCustomer(){
+
+    let income = Number(document.getElementById("income").value);
+    let score = Number(document.getElementById("score").value);
+
+    let segment = "";
+
+    if(income >= 70000 && score >= 70){
+        segment = "Premium Customer";
+    }
+    else if(income >= 70000 && score < 70){
+        segment = "Careful Customer";
+    }
+    else if(income < 70000 && score >= 70){
+        segment = "Potential Customer";
+    }
+    else{
+        segment = "Standard Customer";
+    }
+
+    document.getElementById("result").innerHTML =
+        "Customer Segment: " + segment;
+}
+</script>
+
+</body>
+</html>
